@@ -1,21 +1,21 @@
-ID,Title,IsAvailable
-1,The Silent Forest,True
-2,Journey to the Stars,True
-3,Hidden Truths,True
-4,Whispers of the Past,True
-5,The Last Kingdom,True
-6,Shadows and Light,True
-7,The Forgotten Path,True
-8,Legends of Tomorrow,True
-9,The Crystal Maze,True
-10,Voices in the Wind,True
-11,The Golden Key,True
-12,Midnight Sun,True
-13,The Secret Garden,True
-14,Lost Horizons,True
-15,The Iron Gate,True
-16,Echoes of Eternity,True
-17,The Silver Lining,True
-18,Bound by Honor,True
-19,The Final Chapter,True
-20,The Endless Road,True
+ID,Title,Count,IsAvailable
+583726491,The_Silent_Forest,0,False
+902183746,Journey_to_the_Stars,2,True
+471928364,Hidden_Truths,3,True
+836492715,Whispers_of_the_Past,2,True
+193847562,The_Last_Kingdom,2,True
+675384920,Shadows_and_Light,3,True
+284910375,The_Forgotten_Path,3,True
+918273645,Legends_of_Tomorrow,3,True
+536482917,The_Crystal_Maze,3,True
+748291036,Voices_in_the_Wind,3,True
+395028471,The_Golden_Key,2,True
+627481930,Midnight_Sun,1,True
+859203746,The_Secret_Garden,3,True
+274839105,Lost_Horizons,3,True
+946182730,The_Iron_Gate,3,True
+382910574,Echoes_of_Eternity,1,True
+571092846,The_Silver_Lining,3,True
+629481735,Bound_by_Honor,3,True
+813574920,The_Final_Chapter,3,True
+490182736,The_Endless_Road,3,True

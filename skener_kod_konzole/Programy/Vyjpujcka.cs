@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace skener_kod_konzole.Programy
 {
+    /// <summary>
+    /// class která obsluhuje vyjpujcky
+    /// </summary>
     public class Vyjpujcka
     {
         public int BookID { get; set; }
@@ -22,6 +25,7 @@ namespace skener_kod_konzole.Programy
             ReturnDate = returnDate;
         }
 
+        //načtení z CSV souboru
         public static List<Vyjpujcka> Nacist_Vypujcky(string filePath)
         {
             var vypujcky = new List<Vyjpujcka>();
@@ -30,7 +34,7 @@ namespace skener_kod_konzole.Programy
             {
                 if (!line.StartsWith("BookID")) // přeskočí hlavičku 
                 {
-                    var casti = line.Split(',');
+                    var casti = line.Split(','); // rozdělí celý text na segmenty
 
                     Console.WriteLine(casti[0]);
                     int bookID = int.Parse(casti[0].Trim());  
@@ -45,6 +49,7 @@ namespace skener_kod_konzole.Programy
             return vypujcky;
         }
 
+        //uložení do CSV souboru
         public static void Ulozit_Vypujcky(string filePath, List<Vyjpujcka> vypujcky)
         {
             List<string> lines = new List<string>();

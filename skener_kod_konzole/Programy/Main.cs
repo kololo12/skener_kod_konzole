@@ -4,6 +4,7 @@ using System.Xml.Serialization;
 
 class Program
 {
+    //login pro ctenare pokud se nepovede vraci null
     static Ctenar Log_in(List<Ctenar> ctenari)
     {
         Console.Clear();
@@ -24,6 +25,7 @@ class Program
         return null;
     }
 
+    //zadání výjpujčky
     static void Zadaní_vyjpujcka(List<Ctenar> ctenari)
     {
         List<Kniha> knihy = Kniha.Nacist_Knihy("../../../Data/knihy.txt"); //nacteni knih z Dat
@@ -45,19 +47,20 @@ class Program
         Console.Write("Zadejte číslo knihy, kterou si chcete vypůjčit: ");
         int IDknihy_uzivatel = int.Parse(Console.ReadLine());
 
+        //projede každou knihy v seznamu 
         foreach(Kniha kniha in knihy)
         {
-            if(kniha.ID == IDknihy_uzivatel)
+            if(kniha.ID == IDknihy_uzivatel) //najde knihu v seznamu knih
             {
-                if(kniha.Count != 0)
+                if(kniha.Count != 0) //zkontroluje jestli je dostupná
                 {
-                    var nova_vyjpujcka = new Vyjpujcka(kniha.ID, prihlaseny.ID, DateTime.Now, DateTime.Today);
+                    var nova_vyjpujcka = new Vyjpujcka(kniha.ID, prihlaseny.ID, DateTime.Now, DateTime.Today); //přidání výjpujčky do seznamu (nastaví pujcení i vracení na stejný cas aby bylo poznat že je kniha pujčená)
                     vyjpujcky.Add(nova_vyjpujcka);
-                    kniha.Count--;
+                    kniha.Count--; 
                     if (kniha.Count == 0) kniha.IsAvailable = false;
 
-                    Kniha.Ulozit_Knihy("../../../Data/knihy.txt", knihy);
-                    Vyjpujcka.Ulozit_Vypujcky("../../../Data/pujcky.txt", vyjpujcky);
+                    Kniha.Ulozit_Knihy("../../../Data/knihy.txt", knihy);  //uložení do cvs "databáze"
+                    Vyjpujcka.Ulozit_Vypujcky("../../../Data/pujcky.txt", vyjpujcky);   //uložení do cvs "databáze"
 
                     Vyjpujcka.Ulozit_Vypujcky("../../../reporty/historie.txt", vyjpujcky);
 
@@ -77,6 +80,7 @@ class Program
         Console.ReadKey();      
     }
 
+    //vyhledá seznam pujcených knih podle readerID
     public static List<Vyjpujcka> SeznamPujcenychKnih(List<Vyjpujcka> vypujcky, string readerID)
     {
         var seznam = new List<Vyjpujcka>();
@@ -92,6 +96,7 @@ class Program
         return seznam;
     }
 
+    //vyhledá seznam lidí co jsi pujcili knihu
     static List<Ctenar> SeznamLidiCoSiPucilyPodleKnihy(List<Vyjpujcka> vypujcky, List<Ctenar> ctenari, int bookID)
     {
         var seznam = new List<Ctenar>();
@@ -99,7 +104,7 @@ class Program
 
         foreach (var v in vypujcky)
         {
-            if (v.BookID == bookID && v.LoanDate == v.ReturnDate)
+            if (v.BookID == bookID && v.LoanDate == v.ReturnDate) //zkontroluje jestli je kniha hledaná a zároveň jestli není už vrácená
             {
                 if (!readerIDs.Contains(v.ReaderID))
                 {
@@ -108,7 +113,7 @@ class Program
             }
         }
 
-        foreach (var ctenar in ctenari)
+        foreach (var ctenar in ctenari) //přidání do seznamu
         {
             if (readerIDs.Contains(ctenar.ID))
             {
@@ -119,6 +124,7 @@ class Program
         return seznam;
     }
     
+    //najde název knihy podle ID knihy
     static string NajdiNazevKnihyPodleID(List<Kniha> knihy, int bookID)
     {
         foreach (var kniha in knihy)
@@ -131,8 +137,10 @@ class Program
         return "";
     }
 
+    //hlavní menu ke kterému se vrátím pokaždé co něco provedu
     static bool Menu_uzivatel(List<Ctenar> ctenari)
     {
+        //GUI menu
         Console.Clear();
         Console.WriteLine("=== Systém pro výjpujčky knih ===");
         Console.WriteLine("1. Zadání výpůjčky");
@@ -146,6 +154,7 @@ class Program
         
         string input = Console.ReadLine();
 
+        //logika menu
         switch (input)
         {
             case "1": //zadání výpůjčky
@@ -161,11 +170,15 @@ class Program
                 List<Kniha> knihy = Kniha.Nacist_Knihy("../../../Data/knihy.txt"); 
 
                 Console.WriteLine("Seznam půjčených knih:");
+                File.WriteAllText("../../../reporty/pujcene_knihy_report.txt", "ctenar: " + ctenar.Name + "\n");
                 foreach (var v in pujceneKnihy)
-                {                  
-                    Console.WriteLine($"Kniha: {NajdiNazevKnihyPodleID(knihy, v.BookID)} ID: {v.BookID}, Datum výpůjčky: {v.LoanDate:yyyy-MM-dd}");
+                {
+                    string temp = $"Kniha: {NajdiNazevKnihyPodleID(knihy, v.BookID)} ID: {v.BookID}, Datum výpůjčky: {v.LoanDate:yyyy-MM-dd}";
+                    Console.WriteLine(temp);
+                    File.AppendAllText("../../../reporty/pujcene_knihy_report.txt", temp + "\n");
                 }
-
+                Console.WriteLine("seznam je na: skener_kod_konzole/skener_kod_konzole.csproj/reporty/pujcene_knihy_report.txt");
+                Console.WriteLine("----------------------------------------------------------------------");
                 Console.ReadKey();
 
                 return true;
@@ -179,19 +192,25 @@ class Program
                 SeznamLidiCoSiPucilyPodleKnihy(vyjpujcky_2, ctenari, bookID);
 
                 Console.WriteLine("Seznam čtenářů, kteří si půjčili knihu:");
+                File.WriteAllText("../../../reporty/lidicosipucili.txt", "kniha: " + bookID + "\n");
                 foreach (var ctenarek in SeznamLidiCoSiPucilyPodleKnihy(vyjpujcky_2, ctenari, bookID))
                 {
-                    Console.WriteLine($"Čtenář: {ctenarek.Name} (ID: {ctenarek.ID})");
+                    string temp = $"Čtenář: {ctenarek.Name} (ID: {ctenarek.ID})";
+                    Console.WriteLine(temp);
+                    File.AppendAllText("../../../reporty/lidicosipucili.txt", temp + "\n");
                 }
+                Console.WriteLine("seznam je na: skener_kod_konzole/skener_kod_konzole.csproj/reporty/lidicosipucili.txt");
                 Console.ReadKey();
 
                 return true;
             case "4": //překročení povolené výpůjční doby
                 Console.Clear();
                 List<Vyjpujcka> vyjpujcky_3 = Vyjpujcka.Nacist_Vypujcky("../../../Data/pujcky.txt");
+                List<Kniha> knihy_dlouho = Kniha.Nacist_Knihy("../../../Data/knihy.txt");
                 Console.Clear();
 
                 Console.WriteLine("Seznam čtenářů, kteří překročili povolenou výpůjční dobu:");
+                File.WriteAllText("../../../reporty/nevracene_knihy_report.txt", "");
                 foreach (var v in vyjpujcky_3)
                 {
                     if ((DateTime.Today - v.LoanDate).TotalDays > 30 && v.LoanDate == v.ReturnDate)
@@ -208,13 +227,15 @@ class Program
 
                         if (ctenarek != null)
                         {
-                            Console.WriteLine($"Čtenář: {ctenarek.Name} (ID: {ctenarek.ID}), Kniha ID: {v.BookID}, Datum výpůjčky: {v.LoanDate:yyyy-MM-dd}");
-                            Console.ReadKey();
-                            return true;
+                            string temp = $"Čtenář: {ctenarek.Name} (ID: {ctenarek.ID}), Kniha ID: {v.BookID}, Datum výpůjčky: {v.LoanDate:yyyy-MM-dd}";
+                            Console.WriteLine(temp);
+                            File.AppendAllText("../../../reporty/nevracene_knihy_report.txt", temp + "\n");
+                            Console.ReadKey();                    
                         }
                     }
                 }
-                Console.WriteLine("Žádní čtenáři nepřekročili povolenou výpůjční dobu.");
+                Console.WriteLine("Žádní jiný čtenáři nepřekročili povolenou výpůjční dobu.");
+                Console.WriteLine("seznam je na: skener_kod_konzole/skener_kod_konzole.csproj/reporty/nevracene_knihy_report.txt");
                 Console.ReadKey();
                 return true;
             case "5": //vraceni knihy
@@ -235,7 +256,8 @@ class Program
                 Console.WriteLine("Vaše půjčené knihy:");
                 for (int i = 0; i < nevracene.Count; i++)
                 {
-                    Console.WriteLine($"{i + 1}. Kniha ID: {nevracene[i].BookID}, Datum výpůjčky: {nevracene[i].LoanDate:yyyy-MM-dd}");
+                    string temp = $"{i + 1}. Kniha ID: {nevracene[i].BookID}, Datum výpůjčky: {nevracene[i].LoanDate:yyyy-MM-dd}";
+                    Console.WriteLine(temp); 
                 }
                 Console.Write("Zadejte číslo knihy, kterou chcete vrátit: ");
                 int bookID_2 = int.Parse(Console.ReadLine());
@@ -282,7 +304,7 @@ class Program
 
         bool isRunning = true;
         
-
+        //zapnutí menu pokud menu vrátí false tak se program vypne
         while (isRunning == true)
         {
             isRunning = Menu_uzivatel(ctenari);

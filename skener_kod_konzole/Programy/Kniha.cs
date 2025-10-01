@@ -6,22 +6,28 @@ using System.Threading.Tasks;
 
 namespace skener_kod_konzole.Programy
 {
+    /// <summary>
+    /// classa která obsluhuje práci s knihami
+    /// </summary>
     public class Kniha
     {
         public int ID { get; set; }
         public string Title { get; set; }
         public int Count { get; set; }
         public bool IsAvailable { get; set; }
+        public int Days { get; set; }
 
         // Konstruktor
-        public Kniha(int id, string title,int count, bool isAvailable)
+        public Kniha(int id, string title,int count, bool isAvailable,int days)
         {
             ID = id;
             Title = title;
             Count = count;
             IsAvailable = isAvailable;
+            Days = days;
         }
 
+        //načtení z CSV souboru
         public static List<Kniha> Nacist_Knihy(string filePath)
         {
             var knihy = new List<Kniha>();
@@ -32,19 +38,20 @@ namespace skener_kod_konzole.Programy
                 {
                     var casti = line.Split(',');
 
-                    int id = int.Parse(casti[0].Trim());         // ID
-                    string title = casti[1].Trim();      // Title
+                    int id = int.Parse(casti[0].Trim());         
+                    string title = casti[1].Trim();      
                     int count = int.Parse(casti[2].Trim());
-                    bool isAvailable = bool.Parse(casti[3].Trim()); // IsAvailable
-                    
+                    bool isAvailable = bool.Parse(casti[3].Trim());
+                    int days = int.Parse(casti[2].Trim());
 
-                    knihy.Add(new Kniha(id, title,count, isAvailable));
+                    knihy.Add(new Kniha(id, title,count, isAvailable, days));
                 }
             }
 
             return knihy;
         }
 
+        //uložení do CSV souboru
         public static void Ulozit_Knihy(string filePath, List<Kniha> knihy)
         {
             List<string> lines = new List<string>();

@@ -1,13 +1,13 @@
 ID,Title,Count,IsAvailable
-583726491,The_Silent_Forest,0,False
+583726491,The_Silent_Forest,1,True
 902183746,Journey_to_the_Stars,2,True
-471928364,Hidden_Truths,3,True
+471928364,Hidden_Truths,2,True
 836492715,Whispers_of_the_Past,2,True
 193847562,The_Last_Kingdom,2,True
 675384920,Shadows_and_Light,3,True
 284910375,The_Forgotten_Path,3,True
 918273645,Legends_of_Tomorrow,3,True
-536482917,The_Crystal_Maze,3,True
+536482917,The_Crystal_Maze,2,True
 748291036,Voices_in_the_Wind,3,True
 395028471,The_Golden_Key,2,True
 627481930,Midnight_Sun,1,True

@@ -7,12 +7,16 @@ using System.Threading.Tasks;
 
 namespace skener_kod_konzole.Programy
 {
+    /// <summary>
+    /// classa která obsluhuje ctenáře
+    /// </summary>
     public class Ctenar
     {
         public string ID { get; set; }
         public string Name { get; set; }
         public List<Vyjpujcka> Pujceneknihy { get; set; }
 
+        //konstruktor
         public Ctenar(string id, string name)
         {
             ID = id;
@@ -20,6 +24,7 @@ namespace skener_kod_konzole.Programy
             Pujceneknihy = new List<Vyjpujcka>();
         }
 
+        //načtení z CSV souboru
         public static List<Ctenar> Nacist_Ctenare(string filePath)
         {
             var ctenari = new List<Ctenar>();
